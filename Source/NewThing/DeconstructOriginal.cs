@@ -17,6 +17,13 @@ namespace Replace_Stuff.NewThing
 			if(__instance is ReplaceFrame replaceFrame && replaceFrame.oldThing?.Map?.designationManager?.DesignationOn(replaceFrame.oldThing, DesignationDefOf.Deconstruct) != null)
 				replaceFrame.oldThing.Map.designationManager.TryRemoveDesignationOn(replaceFrame.oldThing, DesignationDefOf.Deconstruct);
 		}
+
+		// The flag is meant to last only for this completion. If no Refund ran (or the original threw),
+		// a leftover true would make the next unrelated refund deconstruct at 50% and skip minifying.
+		public static void Finalizer()
+		{
+			RefundDeconstruct.__STATIC_STUPID_WAS_NEW_THING = false;
+		}
 	}
 
 	[HarmonyPatch(typeof(GenSpawn), nameof(GenSpawn.Refund))]

@@ -115,5 +115,18 @@ public class HarmonyPatchTests
 		Assert.False((bool)flag.GetValue(null));
 	}
 
+	// RefundDeconstruct's flag is set when a new-thing frame completes. If it outlived that completion,
+	// the next unrelated refund would deconstruct at 50% and skip minifying.
+	[Fact]
+	public void NewThingRefundFlagEndsWithTheCompletion()
+	{
+		Type remember = Patch("Replace_Stuff.NewThing.RememberWasNewThing");
+		FieldInfo flag = Patch("Replace_Stuff.NewThing.RefundDeconstruct").GetField("__STATIC_STUPID_WAS_NEW_THING", All);
+
+		flag.SetValue(null, true); // completion started, no Refund ran
+		remember.GetMethod("Finalizer", All).Invoke(null, null);
+		Assert.False((bool)flag.GetValue(null));
+	}
+
 	static IEnumerable<string> Text(List<CodeInstruction> il) => il.Select(i => $"{i.opcode} {i.operand}");
 }
