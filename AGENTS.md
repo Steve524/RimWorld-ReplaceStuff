@@ -39,7 +39,7 @@ Of note: Most Replace Stuff contributions will come from T3 Code, often controll
 - **you** = the agent reading this file. **Steven** = the developer. **player** = someone playing the mod.
 - **toolbox** = `C:\Users\Steven\Desktop\projects\RimWorldModToolbox`. **core mods**, **core files**: see `../AGENTS.md`.
 - **upstream** = `alextd/RimWorld-ReplaceStuff`, the original. **origin** = `Steve524/RimWorld-ReplaceStuff`, ours.
-- **replace** = change a building's stuff (material) in place. **upgrade** = build a different building over an old one, such as a stove over a campfire. The old one stays until the new one is done.
+- **replace** = change a building's stuff (material) in place. **upgrade** = build a different building over an old one, such as an electric stove over a fueled stove (rules in `Source/NewThing/NewThingFrame.cs`; a campfire is not one). The old one stays until the new one is done.
 - **catch-up** = merging the community forks' fixes into origin and getting the mod running on 1.7.
 
 ## Upstream and forks
@@ -78,7 +78,7 @@ The kit gives this folder three project-only MCP servers and two skills. Open th
 
 - Build: `C:\Users\Steven\.dotnet\dotnet.exe build Source\Replace_Stuff.csproj -c Release`. It targets `net10.0`, references the game DLLs (`-p:Game=<folder>` to override), publicizes `Assembly-CSharp` with Krafs.Publicizer, and writes `1.7/Assemblies/` (git-ignored). Close the game first.
 - Validate: `rw_validate` can't read a mod folder directly. Run `powershell -NoProfile -ExecutionPolicy Bypass -File <toolbox>\team\snapshot.ps1 -Mod <this folder> -Forge <scratch> -Version 1.7`, then `rw_validate` on `<scratch>`.
-- In game: `gabs` → `games_start rimworld`. Try a replace (wood wall → stone), an upgrade (campfire → stove), a blueprint over rock and one over water, and a cooler in a wall. Report in-game behavior only after a real test with no red errors from this mod in `Player.log`.
+- In game: `gabs` → `games_start rimworld`. Try a replace (wood wall → stone), an upgrade (fueled stove → electric stove), a blueprint over rock and one over water, and a cooler in a wall. Report in-game behavior only after a real test with no red errors from this mod in `Player.log`.
 - Before changing `supportedVersions`, run `rw_doctor` against the installed game.
 
 ## Pull requests
