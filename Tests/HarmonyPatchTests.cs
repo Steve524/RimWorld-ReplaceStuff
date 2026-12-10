@@ -71,7 +71,7 @@ public class HarmonyPatchTests
 		foreach (MethodBase target in Targets(t))
 		{
 			var names = target.GetParameters().Select(p => p.Name).ToHashSet();
-			foreach (MethodInfo fix in t.GetMethods(All).Where(m => m.Name is "Prefix" or "Postfix" or "Finalizer"))
+			foreach (MethodInfo fix in t.GetMethods(All).Where(IsPrefixPostfixOrFinalizer))
 				foreach (ParameterInfo p in fix.GetParameters())
 					Assert.True(p.Name.StartsWith("__") || names.Contains(p.Name) || p.GetCustomAttribute<HarmonyArgument>() != null,
 						$"{fix.Name}({p.Name}) has no matching parameter in {target.DeclaringType.Name}.{target.Name}({string.Join(", ", names)})");
@@ -127,6 +127,11 @@ public class HarmonyPatchTests
 		remember.GetMethod("Finalizer", All).Invoke(null, null);
 		Assert.False((bool)flag.GetValue(null));
 	}
+
+	// Harmony finds these by name or by attribute ([HarmonyPostfix] AddButton in BlueprintOverRockToggle).
+	static bool IsPrefixPostfixOrFinalizer(MethodInfo m) =>
+		m.Name is "Prefix" or "Postfix" or "Finalizer" ||
+		m.IsDefined(typeof(HarmonyPrefix)) || m.IsDefined(typeof(HarmonyPostfix)) || m.IsDefined(typeof(HarmonyFinalizer));
 
 	static IEnumerable<string> Text(List<CodeInstruction> il) => il.Select(i => $"{i.opcode} {i.operand}");
 }
