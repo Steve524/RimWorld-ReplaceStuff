@@ -1,16 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Text;
-using System.Reflection;
-using System.Reflection.Emit;
 using Verse;
-using Verse.AI;
 using RimWorld;
 using UnityEngine;
 using HarmonyLib;
 using Replace_Stuff.Utilities;
-using Replace_Stuff.NewThing;
 
 using CostListPair = RimWorld.CostListCalculator.CostListPair;
 using FastCostListPairComparer = RimWorld.CostListCalculator.FastCostListPairComparer;
@@ -96,20 +91,6 @@ namespace Replace_Stuff
 
 		// IConstructible methods
 
-		// Pre 1.5, what was MaterialsNeeded is now TotalMaterialCost()/IsCompleted()/ThingCountNeeded()
-		/*
-		private List<ThingDefCountClass> cachedMaterialsNeeded = new List<ThingDefCountClass>();
-		public new List<ThingDefCountClass> MaterialsNeeded()
-		{
-			this.cachedMaterialsNeeded.Clear();
-			
-			int need = CountStuffNeeded();
-
-			if (need > 0)
-				this.cachedMaterialsNeeded.Add(new ThingDefCountClass(Stuff, need));
-
-			return this.cachedMaterialsNeeded;
-		}*/
 
 		private static readonly Dictionary<CostListPair, List<ThingDefCountClass>> cachedReplaceCosts = new(FastCostListPairComparer.Instance);
 
@@ -293,24 +274,4 @@ namespace Replace_Stuff
 		}
 	}
 
-	/*
-	 * Pretty sure this is redundant since changing frames creates a new frame now 
-
-	[HarmonyPatch(typeof(Thing), "Notify_ColorChanged")]
-	public static class Virtualize_Notify_ColorChanged
-	{
-		public static FieldInfo cornerInfo = AccessTools.Field(typeof(Frame), "cachedCornerMat");
-		public static FieldInfo tileInfo = AccessTools.Field(typeof(Frame), "cachedTileMat");
-		//public virtual void Notify_ColorChanged()
-		public static void Postfix(Thing __instance)
-		{
-			if (__instance is Frame frame)
-			{
-				//base.Notify but that's too much
-				cornerInfo.SetValue(frame, null);
-				tileInfo.SetValue(frame, null);
-			}
-		}
-	}
-	*/
 }

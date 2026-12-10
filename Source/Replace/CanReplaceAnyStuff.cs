@@ -1,12 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
+﻿using System.Collections.Generic;
 using System.Reflection;
 using System.Reflection.Emit;
 using HarmonyLib;
 using RimWorld;
-using Replace_Stuff.NewThing;
 using Verse;
 
 namespace Replace_Stuff
@@ -21,7 +17,8 @@ namespace Replace_Stuff
 		{
 			designating = true;
 		}
-		public static void Postfix()
+		// Finalizer, not Postfix: it also runs when CanDesignateCell throws, so the flag never sticks on.
+		public static void Finalizer()
 		{
 			designating = false;
 		}

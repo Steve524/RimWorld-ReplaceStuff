@@ -1,14 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using System.Reflection;
 using System.Reflection.Emit;
 using RimWorld;
 using Verse;
-using Verse.AI;
 using HarmonyLib;
-using TD.Utilities;
 
 namespace Replace_Stuff.OverMineable
 {
@@ -50,24 +46,6 @@ namespace Replace_Stuff.OverMineable
 	}
 	
 
-	//Haul job needs to deliver to frames even if construction blocked
-	/*
-	 // 1.5: JumpToCarryToNextContainerIfPossiblenow calls TryGetNextDestinationFromQueue
-	// but TryGetNextDestinationFromQueue no longer calls CanConstruct
-	// Presumably that is now checked when the queue was created.
-	[StaticConstructorOnStartup]
-	public static class HaulToBlueprintUnderRock
-	{
-		static HaulToBlueprintUnderRock()
-		{
-			HarmonyMethod transpiler = new HarmonyMethod(typeof(DeliverUnderRock), nameof(DeliverUnderRock.Transpiler));
-			Harmony harmony = new Harmony("Uuugggg.rimworld.Replace_Stuff.main");
-
-			Predicate<MethodInfo> check = m => m.Name.Contains("JumpToCarryToNextContainerIfPossible");
-
-			harmony.PatchGeneratedMethod(typeof(Toils_Haul), check, transpiler: transpiler);
-		}
-	}*/
 
 	//Blueprint can become a frame even if final thing would be blocked
 	[HarmonyPatch(typeof(Blueprint), "TryReplaceWithSolidThing")]

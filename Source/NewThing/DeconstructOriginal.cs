@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
+﻿using System.Collections.Generic;
 using System.Reflection;
 using System.Reflection.Emit;
 using Verse;
@@ -19,6 +16,13 @@ namespace Replace_Stuff.NewThing
 			RefundDeconstruct.__STATIC_STUPID_WAS_NEW_THING = __instance.IsNewThingReplacement(out Thing replacement);
 			if(__instance is ReplaceFrame replaceFrame && replaceFrame.oldThing?.Map?.designationManager?.DesignationOn(replaceFrame.oldThing, DesignationDefOf.Deconstruct) != null)
 				replaceFrame.oldThing.Map.designationManager.TryRemoveDesignationOn(replaceFrame.oldThing, DesignationDefOf.Deconstruct);
+		}
+
+		// The flag is meant to last only for this completion. If no Refund ran (or the original threw),
+		// a leftover true would make the next unrelated refund deconstruct at 50% and skip minifying.
+		public static void Finalizer()
+		{
+			RefundDeconstruct.__STATIC_STUPID_WAS_NEW_THING = false;
 		}
 	}
 

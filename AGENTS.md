@@ -77,6 +77,7 @@ The kit gives this folder three project-only MCP servers and two skills. Open th
 ## Verifying
 
 - Build: `C:\Users\Steven\.dotnet\dotnet.exe build Source\Replace_Stuff.csproj -c Release`. It targets `net10.0`, references the game DLLs (`-p:Game=<folder>` to override), publicizes `Assembly-CSharp` with Krafs.Publicizer, and writes `1.7/Assemblies/` (git-ignored). Close the game first.
+- Test: `C:\Users\Steven\.dotnet\dotnet.exe test Tests -c Release`. Runs outside the game against the installed 1.7 DLLs: every Harmony patch target exists, is not an obsolete `*_NewTemp` forwarder, binds its arguments, and every transpiler still changes the real IL. Run it after any game update or patch change. It rebuilds `1.7/Assemblies/`, so close the game first.
 - Validate: `rw_validate` can't read a mod folder directly. Run `powershell -NoProfile -ExecutionPolicy Bypass -File <toolbox>\team\snapshot.ps1 -Mod <this folder> -Forge <scratch> -Version 1.7`, then `rw_validate` on `<scratch>`.
 - In game: `gabs` → `games_start rimworld`. Try a replace (wood wall → stone), an upgrade (fueled stove → electric stove), a blueprint over rock and one over water, and a cooler in a wall. Report in-game behavior only after a real test with no red errors from this mod in `Player.log`.
 - Before changing `supportedVersions`, run `rw_doctor` against the installed game.
