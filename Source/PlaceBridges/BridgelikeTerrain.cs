@@ -45,6 +45,7 @@ namespace Replace_Stuff.PlaceBridges
 			{
 				//Filter out some terrains
 				if (terdef.IsFloorBase()) continue;//nothing special, so easy pass on these
+				if (terdef.blueprintDef == null || !terdef.BuildableByPlayer) continue;
 
 				TerrainAffordanceDef bridgeAff = terdef.terrainAffordanceNeeded;
 				if (bridgeAff == null) continue;//nothing needed implies it's not buildable
@@ -102,6 +103,8 @@ namespace Replace_Stuff.PlaceBridges
 								bridgesForTerrain[(terDef, needDef)] = possibleBridges;
 							}
 							//Log.Message($"Adding {terDef} => {bridgeTerrains.ToStringSafeEnumerable()} for {affDef} => {needDef}");
+							if(ModsConfig.OdysseyActive)
+								bridgeTerrains?.RemoveAll(x => x.IsSubstructure);
 							possibleBridges.AddRange(bridgeTerrains);
 						}
 					}
@@ -125,7 +128,7 @@ namespace Replace_Stuff.PlaceBridges
 			TerrainDef backupBridge = null;
 			if (bridgesForTerrain.TryGetValue((tDef, needed), out var bridges))
 			{
-				foreach (TerrainDef bridge in allBridgeTerrains)
+				foreach (TerrainDef bridge in allBridgeTerrains.Where(x => x.IsResearchFinished))
 					if (bridges.Contains(bridge))
 					{
 						if (backupBridge == null) backupBridge = bridge;  //First possible option

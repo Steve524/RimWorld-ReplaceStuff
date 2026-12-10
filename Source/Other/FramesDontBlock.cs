@@ -27,7 +27,7 @@ namespace Replace_Stuff.Other
 			List<CodeInstruction> instList = instructions.ToList();
 			for (int i = 0; i < instList.Count(); i++)
 			{
-				if (instList[i].opcode == OpCodes.Blt && //if(Fillage >= Partial)
+				if ((instList[i].opcode == OpCodes.Blt || instList[i].opcode == OpCodes.Blt_S) && //if(Fillage >= Partial)
 					instList[i - 1].LoadsConstant(FillCategory.Partial) && //FillCategory.Partial
 					instList[i - 2].Calls(FillageInfo)) //Fillage
 				{

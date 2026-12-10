@@ -17,7 +17,7 @@ namespace Replace_Stuff
 #if DEBUG
 			Harmony.DEBUG = true;
 #endif
-			new Harmony("Uuugggg.rimworld.Replace_Stuff.main").PatchAll();
+			new Harmony("Uuugggg.rimworld.Replace_Stuff.main").PatchAll(Assembly.GetExecutingAssembly());
 		}
 
 		[StaticConstructorOnStartup]

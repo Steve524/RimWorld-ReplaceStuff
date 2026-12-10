@@ -58,28 +58,29 @@ namespace Replace_Stuff
 		}
 	}
 
-	[HarmonyPatch(typeof(GenConstruct), nameof(GenConstruct.CanPlaceBlueprintAt))]
+	[HarmonyPatch(typeof(GenConstruct), nameof(GenConstruct.CanPlaceBlueprintAt_NewTemp))]
 	public static class CanPlaceBlueprintRotDoesntMatter
 	{ 
 		public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
 		{
-			MethodInfo RotationEquals = AccessTools.Method(typeof(Rot4), "op_Equality");
-			MethodInfo OrRotDoesntMatter = AccessTools.Method(typeof(CanPlaceBlueprintRotDoesntMatter), nameof(OrRotDoesntMatter));
+			//1.7: if (... || thing2.Rotation != rot) continue;  =>  ... || (thing2.Rotation != rot && rotation matters)
+			MethodInfo RotationNotEquals = AccessTools.Method(typeof(Rot4), "op_Inequality");
+			MethodInfo AndRotMatters = AccessTools.Method(typeof(CanPlaceBlueprintRotDoesntMatter), nameof(AndRotMatters));
 
 			foreach (CodeInstruction i in instructions)
 			{
 				yield return i;
-				if (i.Calls(RotationEquals))
+				if (i.Calls(RotationNotEquals))
 				{
 					yield return new CodeInstruction(OpCodes.Ldarg_0);//BuildableDef entDef
-					yield return new CodeInstruction(OpCodes.Call, OrRotDoesntMatter);
+					yield return new CodeInstruction(OpCodes.Call, AndRotMatters);
 				}
 			}
 		}
 
-		public static bool OrRotDoesntMatter(bool result, BuildableDef entDef)
+		public static bool AndRotMatters(bool notEqual, BuildableDef entDef)
 		{
-			return result || PlacingRotationDoesntMatter(entDef);
+			return notEqual && !PlacingRotationDoesntMatter(entDef);
 		}
 
 		public static bool PlacingRotationDoesntMatter(BuildableDef entDef)
