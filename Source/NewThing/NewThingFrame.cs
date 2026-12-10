@@ -84,8 +84,9 @@ namespace Replace_Stuff.NewThing
 			if (newDef == null || oldDef == null)
 				return false;
 
-			// Non-deconstructible buildings (e.g. fortified walls) must not be removable by replacing them
-			if (!oldDef.building?.deconstructible ?? false)
+			// Non-deconstructible buildings (e.g. fortified walls) must not be removable by replacing them.
+			// Rock is non-deconstructible too, but smoothed walls are meant to be built over.
+			if (!oldDef.mineable && (!oldDef.building?.deconstructible ?? false))
 				return false;
 
 			newDef = GenConstruct.BuiltDefOf(newDef) as ThingDef;
