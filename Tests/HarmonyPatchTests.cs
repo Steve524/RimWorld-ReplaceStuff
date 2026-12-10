@@ -99,5 +99,21 @@ public class HarmonyPatchTests
 		}
 	}
 
+	// DesignatorContext.designating is a global read by bridge and blueprint code. A Postfix is skipped when
+	// CanDesignateCell throws, leaving it stuck true; only a Finalizer always clears it.
+	[Fact]
+	public void DesignatingFlagIsClearedByAFinalizer()
+	{
+		Type t = Patch("Replace_Stuff.DesignatorContext"); // internal
+		FieldInfo flag = t.GetField("designating", All);
+		Assert.NotNull(t.GetMethod("Finalizer", All));
+		Assert.Null(t.GetMethod("Postfix", All));
+
+		t.GetMethod("Prefix", All).Invoke(null, [null]);
+		Assert.True((bool)flag.GetValue(null));
+		t.GetMethod("Finalizer", All).Invoke(null, null);
+		Assert.False((bool)flag.GetValue(null));
+	}
+
 	static IEnumerable<string> Text(List<CodeInstruction> il) => il.Select(i => $"{i.opcode} {i.operand}");
 }

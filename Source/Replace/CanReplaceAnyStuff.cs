@@ -17,7 +17,8 @@ namespace Replace_Stuff
 		{
 			designating = true;
 		}
-		public static void Postfix()
+		// Finalizer, not Postfix: it also runs when CanDesignateCell throws, so the flag never sticks on.
+		public static void Finalizer()
 		{
 			designating = false;
 		}
