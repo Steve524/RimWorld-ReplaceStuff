@@ -1,16 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Text;
-using System.Reflection;
-using System.Reflection.Emit;
 using Verse;
-using Verse.AI;
 using RimWorld;
 using UnityEngine;
 using HarmonyLib;
 using Replace_Stuff.Utilities;
-using Replace_Stuff.NewThing;
 
 using CostListPair = RimWorld.CostListCalculator.CostListPair;
 using FastCostListPairComparer = RimWorld.CostListCalculator.FastCostListPairComparer;
