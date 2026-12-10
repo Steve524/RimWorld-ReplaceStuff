@@ -8,16 +8,7 @@ namespace Replace_Stuff.Utilities
 {
 	public static class RemoveThingFromStatWorkerCache
 	{
-		//class StatDef {
-		//private StatWorker workerInt;
-		public static AccessTools.FieldRef<StatDef, StatWorker> workerInt = AccessTools.FieldRefAccess<StatDef, StatWorker>("workerInt");
-
-		//class StatWorker {
-		//private Dictionary<Thing, StatCacheEntry> temporaryStatCache;
-		//private Dictionary<Thing, float> immutableStatCache;
-		public static AccessTools.FieldRef<StatWorker, Dictionary<Thing, StatCacheEntry>> temporaryStatCache = AccessTools.FieldRefAccess<StatWorker, Dictionary<Thing, StatCacheEntry>>("temporaryStatCache");
-		public static AccessTools.FieldRef<StatWorker, ConcurrentDictionary<Thing, float>> immutableStatCache = AccessTools.FieldRefAccess<StatWorker, ConcurrentDictionary<Thing, float>>("immutableStatCache");
-
+		// StatWorker caches are private; the publicizer gives direct access.
 		public static void RemoveFromStatWorkerCaches(this Thing thing)
 		{
 			foreach (StatDef statDef in DefDatabase<StatDef>.AllDefsListForReading)

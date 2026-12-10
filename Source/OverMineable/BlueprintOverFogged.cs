@@ -129,15 +129,6 @@ namespace Replace_Stuff.OverMineable
 					yield return new CodeInstruction(OpCodes.Beq, continueLabel);//if( ... == ... ) continue;
 
 
-					/* 1.6 replaceTags should cover this
-					// if(thingList[i].def.building.isPowerConduit)
-					//	continue;
-					foreach (CodeInstruction ci in currentThing)
-						yield return new CodeInstruction(ci.opcode, ci.operand);//thingList[i] (Thing)
-
-					yield return new CodeInstruction(OpCodes.Call, AccessTools.Method(typeof(FixConduitPlaceWorker), nameof(IsConduit))); // ... .IsConduit()
-					yield return new CodeInstruction(OpCodes.Brtrue, continueLabel);// if(...) continue;
-					*/
 				}
 				yield return i;
 			}

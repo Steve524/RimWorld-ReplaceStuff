@@ -203,15 +203,6 @@ namespace Replace_Stuff.NewThing
 					FridgeCompat.DesiredTempInfo.SetValue(n, FridgeCompat.DesiredTempInfo.GetValue(o));
 				}));
 
-			/* 1.6 added these as replaceTags (handled in CanReplace):
-			replacements.Add(new Replacement(d => d.building?.isSittable ?? false));
-
-			// Also requires PlaceWorker changes to match this
-			replacements.Add(new Replacement(d => 
-				(d.building?.isPowerConduit ?? false)
-				|| typeof(Building_PowerSwitch).IsAssignableFrom(d.thingClass),
-				o => o.building?.isPowerConduit ?? false));
-			*/ 
 
 			//---------------------------------------------
 			//---------------------------------------------

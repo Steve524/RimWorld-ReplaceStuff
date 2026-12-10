@@ -60,15 +60,6 @@ namespace Replace_Stuff
 	[StaticConstructorOnStartup]
 	public static class ThingDefGenerator_ReplaceFrame
 	{
-		/*
-		public static void Postfix()
-		{
-			// would be nice but mods don't add defs early enough.
-			// I mean they assume blueprints/frames don't need to be implied from them
-			// But replace frames sure can!
-			AddReplaceFrames(false);
-		}
-		*/
 		public delegate void GiveShortHashDel(Def d, Type t, HashSet<ushort> h);
 		public static GiveShortHashDel GiveShortHash = AccessTools.MethodDelegate<GiveShortHashDel>(AccessTools.Method(typeof(ShortHashGiver), "GiveShortHash"));
 		public static void AddReplaceFrames(bool addShortHash = true)
